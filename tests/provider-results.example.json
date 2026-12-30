@@ -1,0 +1,14 @@
+[
+  {
+    "test_id": "workhorse-rag-001",
+    "selected_model": "mistral-large-4",
+    "fallback_used": false,
+    "prompt_tokens": 12000,
+    "completion_tokens": 900,
+    "reasoning_tokens": 0,
+    "cached_input_tokens": 8000,
+    "latency_ms": 1450,
+    "cost_usd": 0.0287,
+    "quality_score": 0.91
+  }
+]

@@ -90,3 +90,38 @@ Hypothèse standard représentative d'applications en production (RAG, chatbots,
    * **80 % du trafic** → **Gemini 2.5 Flash-Lite**, **GPT-6 Luna**, **Claude Haiku 5.5** ou **DeepSeek V4.1 Flash**.
    * **15 % du trafic** → **Mistral Large 4**, **GPT-6.2 Sol**, **Claude Sonnet 5.5** ou **Gemini 4 Hydrogen**.
    * **5 % du trafic** → **Claude Fable 5.2**, **GPT-6.3 Astra** ou **Gemini 4 Carbon**.
+
+## Protocole de test du Model Routing
+
+Installez la dépendance Python dans un environnement isolé :
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+Exécutez les 12 cas simulés et générez les rapports :
+
+```bash
+.venv/bin/python tests/test_model_routing.py \
+  --config config/model-routing.yaml \
+  --cases tests/model_routing_testcases.yaml \
+  --report tests/report_model_routing.html
+```
+
+La commande produit :
+
+* `tests/report_model_routing.html` : rapport lisible.
+* `tests/report_model_routing.json` : données structurées.
+
+Les métriques sans consommation réelle sont explicitement marquées `usage_source: simulated`. Pour intégrer des mesures réelles, fournissez un fichier JSON normalisé :
+
+```bash
+.venv/bin/python tests/test_model_routing.py \
+  --config config/model-routing.yaml \
+  --cases tests/model_routing_testcases.yaml \
+  --provider-results tests/provider-results.example.json \
+  --report tests/report_model_routing.html
+```
+
+Le format d'entrée réel est décrit par `tests/provider-results.example.json`. Il doit contenir les tokens d'entrée, de sortie, de raisonnement, les tokens en cache, la latence, le coût, le score de qualité et le modèle réellement sélectionné.

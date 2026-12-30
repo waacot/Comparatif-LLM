@@ -1,0 +1,27 @@
+routing:
+  economy_ratio: 80
+  workhorse_ratio: 15
+  frontier_ratio: 5
+
+tiers:
+  economy:
+    primary: gemini-2.5-flash-lite
+    fallbacks:
+      - gpt-6-luna
+      - claude-haiku-5.5
+  workhorse:
+    primary: mistral-large-4
+    fallbacks:
+      - gpt-6.2-sol
+      - claude-sonnet-5.5
+  frontier:
+    primary: claude-fable-5.2
+    fallbacks:
+      - gpt-6.3-astra
+      - gemini-4-carbon
+
+escalation:
+  max_tokens: 50000
+  force_frontier_task_types:
+    - research
+    - architecture

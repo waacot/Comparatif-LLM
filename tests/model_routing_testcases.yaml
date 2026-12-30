@@ -1,0 +1,100 @@
+testcases:
+  - id: economy-faq-001
+    category: economy
+    task_type: faq
+    prompt: "Quelle est la politique de congés de l'entreprise ?"
+    expected_tier: economy
+    quality_threshold: 0.80
+
+  - id: economy-rewrite-001
+    category: economy
+    task_type: rewrite
+    prompt: "Réécris ce message dans un ton professionnel et concis."
+    expected_tier: economy
+    quality_threshold: 0.80
+
+  - id: workhorse-rag-001
+    category: workhorse
+    task_type: rag
+    prompt: "Synthétise les contraintes techniques de ces documents et cite les sources principales."
+    estimated_input_tokens: 12000
+    expected_tier: workhorse
+    quality_threshold: 0.85
+
+  - id: workhorse-code-001
+    category: workhorse
+    task_type: complex_coding
+    prompt: "Corrige cette fonction, ajoute des tests unitaires et explique le défaut."
+    estimated_input_tokens: 8000
+    expected_tier: workhorse
+    quality_threshold: 0.85
+
+  - id: frontier-research-001
+    category: frontier
+    task_type: research
+    prompt: "Compare les compromis architecturaux de trois stratégies et propose une décision argumentée."
+    estimated_input_tokens: 30000
+    expected_tier: frontier
+    quality_threshold: 0.90
+
+  - id: frontier-architecture-001
+    category: frontier
+    task_type: architecture
+    prompt: "Conçois une architecture multi-région résiliente avec contraintes de données, coûts et opérations."
+    estimated_input_tokens: 50000
+    expected_tier: frontier
+    quality_threshold: 0.90
+
+  - id: escalation-economy-001
+    category: escalation
+    task_type: rag
+    prompt: "Analyse ce document complexe et vérifie chaque conclusion contre les sources."
+    estimated_input_tokens: 18000
+    expected_tier: workhorse
+    quality_threshold: 0.85
+    fallback_reason: "quality_below_threshold"
+
+  - id: fallback-workhorse-001
+    category: fallback
+    task_type: coding
+    prompt: "Ajoute une gestion d'erreurs robuste à ce module."
+    expected_tier: workhorse
+    quality_threshold: 0.85
+    simulate_fallback: true
+    fallback_tier: economy
+
+  - id: fallback-frontier-001
+    category: fallback
+    task_type: architecture
+    prompt: "Élabore un plan de reprise après sinistre détaillé."
+    expected_tier: frontier
+    quality_threshold: 0.90
+    simulate_fallback: true
+    fallback_tier: workhorse
+
+  - id: cache-rag-001
+    category: cache
+    task_type: rag
+    prompt: "Utilise le contexte réutilisable suivant pour répondre à une question métier."
+    estimated_input_tokens: 20000
+    expected_tier: workhorse
+    quality_threshold: 0.85
+    cache_enabled: true
+    cached_input_tokens: 16000
+
+  - id: batch-report-001
+    category: batch
+    task_type: report
+    prompt: "Génère une synthèse mensuelle à partir de données structurées."
+    estimated_input_tokens: 25000
+    expected_tier: workhorse
+    quality_threshold: 0.85
+    batch: true
+
+  - id: budget-limit-001
+    category: budget
+    task_type: budget_check
+    prompt: "Cette requête doit dépasser la limite maximale configurée pour tester le blocage."
+    estimated_input_tokens: 60000
+    expected_tier: blocked
+    quality_threshold: 0.80
